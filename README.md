@@ -17,6 +17,12 @@
 
 **下载：** [Releases](https://github.com/xiaozhe7772222/muse-desktop-windows/releases/latest) 提供 Windows 11 x64 免安装包，解压后运行 `Muse.exe` 即可。
 
+<p align="center">
+  <a href="https://github.com/xiaozhe7772222/muse-windows-parity/releases/download/video-2026-12-06/Muse-Windows-dev-documentary.mp4"><img src="docs/images/video-teaser.gif" width="300" alt="开发纪录片开头：一个人，两个 AI，三天，近三万行代码，做出 Meta 官方还没上线的 Windows 版"></a><br>
+  <b>▶ 开发纪录片：86 秒看完两个应用的整个开发过程</b><br>
+  <a href="https://github.com/xiaozhe7772222/muse-windows-parity/releases/download/video-2026-12-06/Muse-Windows-dev-documentary.mp4">观看完整版（含配音）</a> · 这条视频也是代码生成的：<a href="https://github.com/xiaozhe7772222/muse-windows-parity/tree/main/video">视频源码</a>
+</p>
+
 本项目是非官方社区项目，与 Meta 没有关联。它基于 Tré Shepard 的 [treshepard/muse-desktop-windows](https://github.com/treshepard/muse-desktop-windows)（MIT）继续开发，保留上游版权、署名和原始说明（见文末「原项目说明」）。
 
 > **姊妹项目：[Muse Parity（muse-windows-parity）](https://github.com/xiaozhe7772222/muse-windows-parity)**
@@ -194,7 +200,7 @@ dotnet publish MuseDesktop.csproj -c Release -r win-x64 --self-contained true -o
 
 **Muse Desktop for Windows** is an unofficial, MIT-licensed Windows 11 client for [Muse](https://muse.ai). It also registers your PC as a Muse **device node** on Meta's real `Noise_XX_25519_AESGCM_SHA256` gateway, so your own Muse agent can work on your Windows machine within the limits you set. The project builds on Tré Shepard's [treshepard/muse-desktop-windows](https://github.com/treshepard/muse-desktop-windows), whose copyright, attribution and original README are preserved below.
 
-Downstream work (v3.0 → v4.0): single-instance Win11 shell, multi-profile WebView2, global quick-access window, a 3-tier permission gate with human-in-the-loop approval, WinCUA (a Windows port of Meta's MIT `metacua`), a zero-dependency .NET 8 Noise XX + Protobuf client, a 28-command `commands_v2` device node with auto-reconnect and audit logs, VM ↔ PC file transfer, remembered approval rules, undoable file checkpoints and rebindable hotkeys. Four live-gateway pitfalls are documented above: subscribe before register, `client_id == NodeId`, integer type enums, and ASCII `node_id`. On 2026-12-06 the build had 0 warnings and 0 errors, and `--self-test` reported 120 PASS / 0 FAIL. A self-contained win-x64 zip (no PDB, privacy-scanned) is on the [Releases](https://github.com/xiaozhe7772222/muse-desktop-windows/releases/latest) page.
+Downstream work (v3.0 → v4.0): single-instance Win11 shell, multi-profile WebView2, global quick-access window, a 3-tier permission gate with human-in-the-loop approval, WinCUA (a Windows port of Meta's MIT `metacua`), a zero-dependency .NET 8 Noise XX + Protobuf client, a 28-command `commands_v2` device node with auto-reconnect and audit logs, VM ↔ PC file transfer, remembered approval rules, undoable file checkpoints and rebindable hotkeys. Four live-gateway pitfalls are documented above: subscribe before register, `client_id == NodeId`, integer type enums, and ASCII `node_id`. On 2026-12-06 the build had 0 warnings and 0 errors, and `--self-test` reported 120 PASS / 0 FAIL. A self-contained win-x64 zip (no PDB, privacy-scanned) is on the [Releases](https://github.com/xiaozhe7772222/muse-desktop-windows/releases/latest) page. An 86-second development documentary about both apps, rendered entirely from code, is linked at the top of this page.
 
 **Co-developed by** xiaozhe7772222 with two AI coding agents. **Google Antigravity** built the v3.0 client, the Mac-package analysis and protocol spec, the OAuth/login flow, the Noise XX client and device node, the local-task entry, and the live-gateway bring-up. **Anthropic Claude Code** built VM file transfer, hotkeys, reconnect and audit logging, remembered rules, file checkpoints, the installer, and the GitHub release. The per-task log is in [`docs/PROGRESS.md`](docs/PROGRESS.md).
 

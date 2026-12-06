@@ -48,6 +48,8 @@
 
 ## Handoff Log
 
+- **2026-12-06 (Claude Code):** **Embedded the development documentary in the README.** Autoplay preview `docs/images/video-teaser.gif` linking to the full MP4 on the `muse-windows-parity` `video-2026-12-06` release; the video's source lives in `muse-windows-parity/video/`.
+
 - **2026-12-06 (Claude Code):** **Published the v3.0.0 win-x64 release and credited the co-developers.**
   - **Package:** built from a `git archive` export of the public tree (no `.git`, no local files) with `DebugType=none`, `PathMap` and no git hash in the version; 481 files; release self-test 120 PASS / 0 SKIP / 0 FAIL; byte-level privacy scan (UTF-8 + UTF-16) of every file: 0 hits, no PDB record in `Muse.dll`.
   - **Credits:** README now names **Google Antigravity** (v3.0 client, Tracks 0–3 and 8, live-gateway bring-up) and **Anthropic Claude Code** (Tracks 4–7, installer, release) as co-developers, matching this log.
