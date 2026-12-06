@@ -48,6 +48,10 @@
 
 ## Handoff Log
 
+- **2026-12-06 (Claude Code):** **Published the v3.0.0 win-x64 release and credited the co-developers.**
+  - **Package:** built from a `git archive` export of the public tree (no `.git`, no local files) with `DebugType=none`, `PathMap` and no git hash in the version; 481 files; release self-test 120 PASS / 0 SKIP / 0 FAIL; byte-level privacy scan (UTF-8 + UTF-16) of every file: 0 hits, no PDB record in `Muse.dll`.
+  - **Credits:** README now names **Google Antigravity** (v3.0 client, Tracks 0–3 and 8, live-gateway bring-up) and **Anthropic Claude Code** (Tracks 4–7, installer, release) as co-developers, matching this log.
+
 - **2026-12-06 (Claude Code):** **Sanitized the repository for its public GitHub release (`xiaozhe7772222/muse-desktop-windows`) and rewrote the README.**
   - **Code:** `AppSettings.OtpHelperBaseUrl` now defaults to `""` (no private OTP helper URL); `MainForm` asks the user to configure it in Settings → 会话与桌面 before auto-login runs; the private mail domain is gone from `AutoLoginController.cs`, `MainForm.cs` and `SettingsForm.cs` (examples use `example.com`); `SelfTest.cs` fixtures use `tester@example.com`, `https://otp.example.invalid` and a synthetic non-ASCII host id.
   - **Docs:** removed local user paths, the private OTP helper URL and mail domain, the VM UUID and machine / Android node IDs from `AGENTS.md`, `mac-analysis/README.md`, `docs/ARCHITECTURE_AND_FINDINGS.md`, `docs/ROADMAP_V4_TASKS.md`, `docs/MAC_PROTOCOL_SPEC.md` and this file; `.gitignore` now matches the parity edition (`*.bin`, `*.dpapi`, `*.jsonl`, `*.log`, `.env*`, `scratch/`, `ui-snapshot/`, analysis output folders); `CLAUDE.md` gained the pre-push checklist.

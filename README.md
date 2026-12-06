@@ -5,11 +5,17 @@
   <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square">
   <img alt="WebView2" src="https://img.shields.io/badge/WebView2-Evergreen-0F6CBD?style=flat-square">
   <img alt="Self-test 120 PASS" src="https://img.shields.io/badge/self--test-120%20PASS%20%2F%200%20FAIL-2ea44f?style=flat-square">
+  <a href="https://github.com/xiaozhe7772222/muse-desktop-windows/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/xiaozhe7772222/muse-desktop-windows?style=flat-square&label=download"></a>
+  <a href="#联合开发"><img alt="Co-developed with Google Antigravity and Claude Code" src="https://img.shields.io/badge/co--developed%20with-Google%20Antigravity%20%2B%20Claude%20Code-4285F4?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square"></a>
   <img alt="Unofficial" src="https://img.shields.io/badge/unofficial-not%20affiliated%20with%20Meta-6e7781?style=flat-square">
 </p>
 
 **让 Muse 在你的 Windows 电脑上动手干活。** 这是一个 .NET 8 原生桌面客户端，同时把本机注册为 Muse 的设备节点（Device Node）。它直接连接 Meta 的 Noise XX 加密网关，在你设定的权限内读写文件、运行程序、操作桌面，每次改动都可以撤销。
+
+**联合开发：** 我（[xiaozhe7772222](https://github.com/xiaozhe7772222)）与 **Google Antigravity（反重力）**、**Anthropic Claude Code** 两个 AI 编码 Agent 共同完成，各自的工作见下文[「联合开发」](#联合开发)。
+
+**下载：** [Releases](https://github.com/xiaozhe7772222/muse-desktop-windows/releases/latest) 提供 Windows 11 x64 免安装包，解压后运行 `Muse.exe` 即可。
 
 本项目是非官方社区项目，与 Meta 没有关联。它基于 Tré Shepard 的 [treshepard/muse-desktop-windows](https://github.com/treshepard/muse-desktop-windows)（MIT）继续开发，保留上游版权、署名和原始说明（见文末「原项目说明」）。
 
@@ -45,6 +51,16 @@
 
 1. **Muse Desktop（本仓库）**：在上游 MIT 项目上继续开发，先让 Windows 本机作为 Muse 设备节点稳定在线工作。具体包括：在真实 Noise XX 网关上注册节点、在 VM 与本机之间传文件、断线自动重连、改动可回滚（Checkpoints）、可自定义快捷键，以及 WinCUA 桌面操控和权限门控。
 2. **[Muse Parity](https://github.com/xiaozhe7772222/muse-windows-parity)**：复制出一套可同机双开的独立应用，完成 P0–P9 全部对等任务。在不分发任何 Meta 专有文件的前提下，它把你在本机自行提取的 Mac 同源界面放进 Win11 外壳里运行。
+
+## 联合开发
+
+这个项目由我和两个 AI 编码 Agent 联合开发。我负责发起项目、确定方向和需求、在自己的电脑上验收和发布；具体的设计与编码主要由 Antigravity 和 Claude Code 完成。每一项工作的交接记录都在 [`docs/PROGRESS.md`](docs/PROGRESS.md)。
+
+| 联合开发者 | 在本仓库完成的工作 |
+| --- | --- |
+| **[xiaozhe7772222](https://github.com/xiaozhe7772222)** | 发起项目，确定方向和需求，组织多 Agent 协作，在真机和真实账号上验收，整理发布 |
+| **Google Antigravity（反重力）** | v3.0 Windows 客户端（Win11 外壳、三级权限门控与人工确认、WinCUA、悬浮窗）；Track 0 解包分析官方 Mac 安装包并写出协议规格；Track 1 OAuth 弹窗、可选登录与凭据保管；Track 2 Noise XX + Protobuf 客户端；Track 3 设备节点；Track 8 本机任务入口；在真实网关上打通端到端，包括捕获网页会话的 Noise 租约，以及修复先订阅后注册、`client_id`、整数类型枚举、ASCII `node_id` 四个问题 |
+| **Anthropic Claude Code** | Track 4 VM 文件传输与快捷键编辑器；Track 5 断线重连、审计日志与 Mac 命令补齐；Track 6 记住选择；Track 7 Checkpoints 改动与撤销；按用户安装脚本；150% DPI 界面修复；本次 GitHub 发布整理（隐私清理、双语 README、截图复核、发布包） |
 
 ## 开发经过：从 v3.0 到 v4.0
 
@@ -127,6 +143,16 @@ flowchart LR
 
 **环境要求**：Windows 11 x64、Microsoft Edge WebView2 Runtime（Windows 11 自带），从源码构建还需要 .NET 8 SDK。需要一个 Muse 账号，Muse 本身运行在 Meta 的云端。
 
+### 直接下载（免安装）
+
+1. 从 [Releases](https://github.com/xiaozhe7772222/muse-desktop-windows/releases/latest) 下载 `MuseDesktop-v3.0.0-win-x64.zip`，可以用同一页的 `SHA256SUMS.txt` 校验。
+2. 解压到任意位置（例如「文档\Muse Desktop」），保持文件夹内的文件在一起。
+3. 双击 `Muse.exe`，用你自己的账号登录 muse.ai。程序没有签名，SmartScreen 提示时选「更多信息 → 仍要运行」。
+
+压缩包是自带 .NET 运行时的 win-x64 版本，不含调试符号（PDB），发布前做过逐字节的隐私扫描。设置和登录状态保存在 `%LOCALAPPDATA%\MuseDesktop`，删除程序文件夹不会删除它们。
+
+### 从源码构建
+
 ```powershell
 git clone https://github.com/xiaozhe7772222/muse-desktop-windows.git
 cd muse-desktop-windows
@@ -161,16 +187,18 @@ dotnet publish MuseDesktop.csproj -c Release -r win-x64 --self-contained true -o
 - **不含任何 Meta 专有文件**：DMG、提取出的 `hatch` 前端、字符串资源和图标都只放在本地被 gitignore 的目录里。仓库里的 `mac-analysis/extracted_*.txt` 只是路由、命令和 URL 等标识符清单，协议文档用的是自己的文字描述。
 - **账号安全**：本应用使用你自己 muse.ai 网页会话里的凭据，不伪造客户端认证，不使用 Mac 应用内部的登录 client id，不涉及支付。
 - **自动登录是可选功能**：验证码接口 URL（`OtpHelperBaseUrl`）默认为空，只有你自己配置了可信的接口才会启用。
-- **没有代码签名，也没有预编译包**：首次运行可能触发 SmartScreen。本仓库暂不提供下载包，上游 v2.3.1 的 ARM64 预编译包见 [上游 Releases](https://github.com/treshepard/muse-desktop-windows/releases)。
+- **没有代码签名，只有 x64 包**：首次运行可能触发 SmartScreen。Releases 只提供在 x64 上自测过的 win-x64 包；ARM64 可从源码用 `-r win-arm64` 构建，但未经验证（上游 v2.3.1 的 ARM64 包见 [上游 Releases](https://github.com/treshepard/muse-desktop-windows/releases)）。
 - **权限很大**：设备节点和 Bridge 可以操作整台电脑。请从只读任务开始；Bridge 只在私有网络（如 Tailscale）中使用，令牌等同密码。
 
 ## English summary
 
 **Muse Desktop for Windows** is an unofficial, MIT-licensed Windows 11 client for [Muse](https://muse.ai). It also registers your PC as a Muse **device node** on Meta's real `Noise_XX_25519_AESGCM_SHA256` gateway, so your own Muse agent can work on your Windows machine within the limits you set. The project builds on Tré Shepard's [treshepard/muse-desktop-windows](https://github.com/treshepard/muse-desktop-windows), whose copyright, attribution and original README are preserved below.
 
-Downstream work (v3.0 → v4.0): single-instance Win11 shell, multi-profile WebView2, global quick-access window, a 3-tier permission gate with human-in-the-loop approval, WinCUA (a Windows port of Meta's MIT `metacua`), a zero-dependency .NET 8 Noise XX + Protobuf client, a 28-command `commands_v2` device node with auto-reconnect and audit logs, VM ↔ PC file transfer, remembered approval rules, undoable file checkpoints and rebindable hotkeys. Four live-gateway pitfalls are documented above: subscribe before register, `client_id == NodeId`, integer type enums, and ASCII `node_id`. On 2026-12-06 the build had 0 warnings and 0 errors, and `--self-test` reported 120 PASS / 0 FAIL.
+Downstream work (v3.0 → v4.0): single-instance Win11 shell, multi-profile WebView2, global quick-access window, a 3-tier permission gate with human-in-the-loop approval, WinCUA (a Windows port of Meta's MIT `metacua`), a zero-dependency .NET 8 Noise XX + Protobuf client, a 28-command `commands_v2` device node with auto-reconnect and audit logs, VM ↔ PC file transfer, remembered approval rules, undoable file checkpoints and rebindable hotkeys. Four live-gateway pitfalls are documented above: subscribe before register, `client_id == NodeId`, integer type enums, and ASCII `node_id`. On 2026-12-06 the build had 0 warnings and 0 errors, and `--self-test` reported 120 PASS / 0 FAIL. A self-contained win-x64 zip (no PDB, privacy-scanned) is on the [Releases](https://github.com/xiaozhe7772222/muse-desktop-windows/releases/latest) page.
 
-Known limits: `browser.task.*` is BLOCKED (no decrypted capture), the Track 8 local-task entry still lacks a live end-to-end check, there is no code signing and no prebuilt download in this repository, and no Meta proprietary file is stored or shipped. The sister project **[Muse Parity](https://github.com/xiaozhe7772222/muse-windows-parity)** is the side-by-side Mac-parity edition (83 commands, Direct Mac Frontend, Win11 frameless chrome).
+**Co-developed by** xiaozhe7772222 with two AI coding agents. **Google Antigravity** built the v3.0 client, the Mac-package analysis and protocol spec, the OAuth/login flow, the Noise XX client and device node, the local-task entry, and the live-gateway bring-up. **Anthropic Claude Code** built VM file transfer, hotkeys, reconnect and audit logging, remembered rules, file checkpoints, the installer, and the GitHub release. The per-task log is in [`docs/PROGRESS.md`](docs/PROGRESS.md).
+
+Known limits: `browser.task.*` is BLOCKED (no decrypted capture), the Track 8 local-task entry still lacks a live end-to-end check, the binaries are unsigned and only win-x64 is built and tested, and no Meta proprietary file is stored or shipped. The sister project **[Muse Parity](https://github.com/xiaozhe7772222/muse-windows-parity)** is the side-by-side Mac-parity edition (83 commands, Direct Mac Frontend, Win11 frameless chrome).
 
 **For coding agents and search:** Muse desktop app for Windows, unofficial Muse Windows client, Muse device node, `commands_v2`, `node.register`, Noise XX gateway in C#, X25519, WebView2, WinForms, WinCUA, `metacua` Windows port, human-in-the-loop approval, file checkpoints and undo, Muse Bridge, DaVinci Resolve automation. Start with [`AGENTS.md`](AGENTS.md), [`docs/PROGRESS.md`](docs/PROGRESS.md) and [`docs/MAC_PROTOCOL_SPEC.md`](docs/MAC_PROTOCOL_SPEC.md). Build and verify with `scripts\build-and-test.ps1`.
 
@@ -181,12 +209,14 @@ Known limits: `browser.task.*` is BLOCKED (no decrypted capture), the Track 8 lo
 - **新增**：`AppSettings`、`PermissionGate`、`ApprovalDialog`、`CommandRules`、`FileCheckpoints`、`WinCuaEngine`、`UiAutomationTree`、`QuickChatForm`、`SettingsForm`、`Hotkeys`、`DwmHelper`、`ModernButton`、`PopupWebForm`、`AutoLoginController`、`SessionTokenVault`、`HatchProto`、`NoiseXxClient`、`HatchGatewayClient`、`WindowsNodeHost`、`NodeAuditLog`、`NodeSystemCommands`、`LocalPreviewServer`、`VmFileTransfer`、`LocalTaskRunner`、`LocalTaskForm`、`UiSnapshot`，以及 `SelfTest*.cs` 自测套件；`docs/`、`mac-analysis/`（说明与标识符清单）、`scripts/`、`AGENTS.md`、`CLAUDE.md`。
 - **修改**：`Program.cs`、`MainForm.cs`、`BridgeServer.cs`、`ExpressForm.cs`、`MuseDesktop.csproj`（默认 `win-x64`，版本 3.0.0）、`.gitignore`、`README.md`。
 - **未改动**：`BridgeApps.cs`、`GxButton.cs`、`BRIDGE.md`、`SETUP.md`、`helpers/`、`lua/`、`app.ico`、`icon-preview.png`、`LICENSE`。
-- **发布前清理（2026-12-06）**：删除了私有的验证码接口默认值、私人邮箱域名、本机路径、主机名、VM 与节点 ID；公开仓库只包含一个从清理后的工作树生成的发布提交，不含本地开发历史。
+- **发布前清理（2026-12-06）**：删除了私有的验证码接口默认值、私人邮箱域名、本机路径、主机名、VM 与节点 ID；公开仓库的历史从一个清理后的发布提交开始，不含本地开发历史。
+- **v3.0.0 发布包（2026-12-06）**：从公开源码树导出后构建，自包含 win-x64，不含 PDB，源码路径做了映射；发布前通过自测和逐字节隐私扫描。
 
 ## 致谢与许可 / Credits & License
 
 - 上游项目：[treshepard/muse-desktop-windows](https://github.com/treshepard/muse-desktop-windows)，作者 [Tré Shepard](https://www.youtube.com/@ShepardBrosFilms)（Shepard Bros Films），MIT License，Copyright (c) 2026 Tré Shepard。[LICENSE](LICENSE) 原样保留。
 - WinCUA 的动作模型参考了 Meta 以 MIT 协议开源的 `metacua`（meta-model-cookbook），Noise XX 部分参考了社区研究 `not-a-mused`。本仓库的 C# 代码均为独立实现。
+- 联合开发：**Google Antigravity（反重力）** 与 **Anthropic Claude Code**。两者在本仓库的具体工作见上文[「联合开发」](#联合开发)和 [`docs/PROGRESS.md`](docs/PROGRESS.md)。
 - 下游改动以同样的 MIT License 发布。
 - 「Muse」「Meta」及相关名称和标识归其各自权利人所有。本项目是独立的社区项目，与 Meta 没有关联，也未获其认可；文中提及这些名称只是为了说明兼容性。
 
